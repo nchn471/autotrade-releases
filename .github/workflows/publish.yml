@@ -1,0 +1,21 @@
+name: publish
+
+on:
+  push:
+    branches: [incoming]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          version=$(cat VERSION)
+          [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          gh release create "v$version" AutoTrade.exe --target main --title "AutoTrade $version" --notes ""
+        env:
+          GH_TOKEN: ${{ github.token }}
